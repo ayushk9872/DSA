@@ -47,7 +47,6 @@ public:
         vector<int> left(n), right(n);
         stack<int> st;
 
-        // Previous Smaller Element
         for (int i = 0; i < n; i++) {
 
             while (!st.empty() && nums[st.top()] >= nums[i]) {
@@ -60,7 +59,6 @@ public:
 
         while (!st.empty()) st.pop();
 
-        // Next Smaller or Equal Element
         for (int i = n - 1; i >= 0; i--) {
 
             while (!st.empty() && nums[st.top()] > nums[i]) {
