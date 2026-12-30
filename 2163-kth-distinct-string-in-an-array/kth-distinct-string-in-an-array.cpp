@@ -1,24 +1,25 @@
+
 class Solution {
 public:
     string kthDistinct(vector<string>& arr, int k) {
-        vector<string> distinct;
-        for(int i=0 ; i<arr.size() ; i++){
-            int count=0;
-            for(int j=0 ; j<arr.size() ; j++){
-                if(arr[i] == arr[j]){
-                    count++;
+
+        unordered_map<string, int> freq;
+
+        for(int i = 0; i < arr.size(); i++){
+            freq[arr[i]]++;
+        }
+
+        for(int i = 0; i < arr.size(); i++){
+
+            if(freq[arr[i]] == 1){
+                k--;
+
+                if(k == 0){
+                    return arr[i];
                 }
-
             }
-            if(count==1){
-                distinct.push_back(arr[i]);
-            }
+        }
 
-        }
-        if(distinct.size()<k){
-            return "";
-        }
-        return distinct[k-1];
-        
+        return "";
     }
 };
